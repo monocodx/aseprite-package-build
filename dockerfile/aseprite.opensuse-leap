@@ -84,6 +84,10 @@ WORKDIR /tmp/${NAME}/build
 
 RUN ninja aseprite
 
+# add desktop launcher file
+RUN mkdir -p /tmp/${NAME}/build/bin/data/desktop \
+&& cp /tmp/${NAME}/src/desktop/linux/aseprite.desktop /tmp/${NAME}/build/bin/data/desktop/aseprite.desktop
+
 ## stage-3
 FROM base
 
